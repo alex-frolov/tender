@@ -34,7 +34,7 @@ services:
   # доставляет на http://loadreceiver:8787/hook), порт 8787 публикуется наружу
   # для k6 (GET /stats). Роутер — scripts/load_webhook_receiver.php.
   loadreceiver:
-    image: php:8.5-cli
+    image: php:8.5.13-cli
     volumes:
       - ./:/var/www:ro
     command: ["php", "-S", "0.0.0.0:8787", "/var/www/scripts/load_webhook_receiver.php"]
