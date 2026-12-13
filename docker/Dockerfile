@@ -1,12 +1,12 @@
 # Tender Platform — Dockerfile (multi-stage: dev / prod)
-# Базовый образ: PHP 8.5-fpm (2026)
+# Базовый образ: PHP 8.5.13, выпуск с исправлениями безопасности.
 #
 # Примечание: docker-php-ext-install в PHP 8.5 имеет баг (install-modules: cp modules/*),
 # поэтому расширения ставятся вручную: исходники → phpize → configure → make install
 # (паттерн из официального docker-library/php + примеры сборки с GitHub-тарболами).
 
 # ---------- dev ----------
-FROM php:8.5-fpm AS dev
+FROM php:8.5.13-fpm AS dev
 
 # PHPIZE_DEPS — как в официальном образе
 ENV PHPIZE_DEPS autoconf dpkg-dev file g++ gcc libc-dev make pkg-config re2c
